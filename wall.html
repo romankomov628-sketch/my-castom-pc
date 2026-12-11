@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{margin:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:#000;color:#fff;font-family:"Segoe UI",sans-serif}
+#bg{position:fixed;inset:0;background-size:cover;background-position:center}#bg video{width:100%;height:100%;object-fit:cover}
+.aur{background:linear-gradient(120deg,#0b1026,#0f766e,#7c3aed,#0b1026,#0f766e);background-size:300% 300%;animation:a 14s ease-in-out infinite}@keyframes a{50%{background-position:100% 50%}}
+canvas{position:fixed;inset:0}#clk{position:fixed;right:40px;top:40px;text-align:center;text-shadow:0 2px 12px #0008}
+.cd{font-size:64px;font-weight:300}.cd small{font-size:24px;opacity:.7}.cs{opacity:.8;font-size:16px}.mn{font-size:96px;font-weight:200;line-height:.95}</style></head>
+<body><div id="bg"></div><canvas id="st"></canvas><div id="clk"></div><script>
+let S={},k='';const st=document.getElementById('st'),sg=st.getContext('2d'),stars=Array.from({length:220},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.3,p:Math.random()*9}));
+const fu=p=>'file:///'+p.replace(/\\/g,'/');
+api.on('cfg',s=>{S=s;st.width=innerWidth;st.height=innerHeight;const key=s.wp+s.wpFile+s.wpPng;if(key==k)return clock();k=key;const b=document.getElementById('bg');b.className='';b.innerHTML='';b.style.backgroundImage='';
+if(s.wp=='aurora')b.className='aur';else if(s.wp=='stars')b.style.background='#05060f';
+else if(s.wp=='media'&&s.wpFile){if(/\.gif$/i.test(s.wpFile))b.style.backgroundImage=`url("${fu(s.wpFile)}")`;else b.innerHTML=`<video src="${fu(s.wpFile)}" autoplay loop muted></video>`}
+else if(s.wpPng)b.style.backgroundImage=`url("${fu(s.wpPng)}?${Date.now()}")`;clock()});
+function clock(){const d=new Date(),p=n=>String(n).padStart(2,'0'),el=document.getElementById('clk');el.style.display=S.clock=='off'?'none':'block';let h;
+if(S.clock=='analog'){const a=(r,l,w)=>`<line x1="60" y1="60" x2="60" y2="${60-l}" stroke="#fff" stroke-width="${w}" stroke-linecap="round" transform="rotate(${r} 60 60)" />`;
+h=`<svg width="190" height="190" viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="#fff6" stroke-width="2" />${Array.from({length:12},(_,i)=>`<line x1="60" y1="6" x2="60" y2="12" stroke="#fff" transform="rotate(${i*30} 60 60)" />`).join('')}${a(d.getHours()%12*30+d.getMinutes()/2,28,4)}${a(d.getMinutes()*6,40,3)}${a(d.getSeconds()*6,46,1.5)}</svg>`}
+else if(S.clock=='min')h=`<div class="mn">${p(d.getHours())}<br>${p(d.getMinutes())}</div>`;else h=`<div class="cd">${p(d.getHours())}:${p(d.getMinutes())}<small>:${p(d.getSeconds())}</small></div>`;
+h+=`<div class="cs">${d.toLocaleDateString('ru',{weekday:'long',day:'numeric',month:'long'})}</div>`;if(S.ny)h+=`<div class="cs">🎄 До Нового года: ${Math.ceil((new Date(d.getFullYear()+1,0,1)-d)/864e5)} дн.</div>`;el.innerHTML=h}
+setInterval(clock,1000);
+(function l(t){sg.clearRect(0,0,st.width,st.height);if(S.wp=='stars'){sg.fillStyle='#fff';stars.forEach(s=>{sg.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));sg.beginPath();sg.arc(s.x*st.width,s.y*st.height,s.r,0,7);sg.fill()})}requestAnimationFrame(l)})(0);
+</script></body></html>

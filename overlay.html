@@ -1,0 +1,27 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>*{margin:0}html,body{overflow:hidden;background:transparent}canvas{position:fixed;inset:0}
+#gc{position:fixed;left:0;top:0;transform-origin:0 0;display:none;pointer-events:none}</style></head><body><canvas id="c"></canvas><img id="gc" alt="">
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d'),gc=document.getElementById('gc'),B=4,DE={pretzel:'🥨',tree:'🎄',flake:'❄️'};
+let S={snow:'off',dens:140,melt:6},R={d:0,w:[]},tb=0,n,pile,top,fl=[],fr=0,mx=-99,my=-99;
+function rs(){cv.width=innerWidth;cv.height=innerHeight;n=Math.ceil(innerWidth/B);pile=Array(n).fill(0);top=Array(n).fill(1e5)}rs();addEventListener('resize',rs);
+const surfs=()=>{const a=[];if(S.snow=='all'||S.ny)R.w.forEach(r=>a.push(r));return a};
+function calc(){top=Array(n).fill(1e5);const a=S.snow=='all'?R.w:[];[...a,[0,tb,innerWidth,tb+50]].forEach(r=>{if(S.snow=='desk'&&!R.d&&r[1]==tb&&false)return;for(let i=Math.max(0,r[0]/B|0);i<=Math.min(n-1,r[2]/B|0);i++)if(r[1]<top[i])top[i]=r[1]})}
+api.on('cfg',(s,t)=>{S=s;tb=t;calc();const on=S.cur=='gif';gc.style.display=on?'block':'none';if(on){gc.src='file:///'+S.curFile.replace(/\\/g,'/');gc.style.width=S.cs+'px';gc.style.filter=`hue-rotate(${S.hue}deg) brightness(${S.br}%)`;gc.dataset.t=`rotate(${S.rot}deg) scaleX(${S.flip?-1:1})`}});
+api.on('r',r=>{R=r;calc()});
+api.on('m',(x,y)=>{gc.style.transform=`translate(${x}px,${y}px) ${gc.dataset.t||''}`});
+function loop(t){g.clearRect(0,0,cv.width,cv.height);const active=S.snow=='all'||S.snow=='desk'&&R.d;
+if(active&&fl.length<S.dens&&Math.random()<.6)fl.push({x:Math.random()*cv.width,y:-5,v:.6+Math.random()*1.4,r:1+Math.random()*2.2,p:Math.random()*6});
+if(!active&&S.snow!='off')fl.length=0;
+g.fillStyle='#fff';
+for(let j=fl.length-1;j>=0;j--){const f=fl[j];f.y+=f.v;f.x+=Math.sin(f.y/40+f.p)*.5;const i=f.x/B|0;
+if(i<0||i>=n||f.y>cv.height+5||S.snow=='off'){fl.splice(j,1);continue}
+if(f.y>=top[i]-pile[i]){pile[i]=Math.min(pile[i]+f.r*.4,18);fl.splice(j,1);continue}
+g.globalAlpha=.55+f.r/6;g.beginPath();g.arc(f.x,f.y,f.r,0,7);g.fill()}
+for(let i=0;i<n;i++)pile[i]=Math.max(0,pile[i]-S.melt*.0006);
+if(fr++%3==0)for(let i=1;i<n-1;i++){const d=pile[i]-(pile[i-1]+pile[i+1])/2;if(d>1.2){pile[i]-=.3;pile[i-1]+=.15;pile[i+1]+=.15}}
+if(S.ny&&S.snow=='all'){const C=['#ff4d4d','#ffd23f','#4ade80'];R.w.forEach(r=>{for(let x=r[0]+14,k=0;x<r[2]-14;x+=22,k++){g.globalAlpha=.5+.5*Math.abs(Math.sin(t/500+k));g.fillStyle=C[k%3];g.shadowColor=C[k%3];g.shadowBlur=8;g.beginPath();g.arc(x,r[1]+3,4,0,7);g.fill()}
+if(DE[S.decor]){g.shadowBlur=0;g.globalAlpha=1;g.font='26px serif';g.fillText(DE[S.decor],r[2]-64,r[1]-4)}})}
+g.globalAlpha=1;g.shadowBlur=3;g.shadowColor='#8ab';g.fillStyle='#f4f8ff';g.beginPath();
+for(let i=0;i<n;i++)if(pile[i]>.4&&top[i]<cv.height)g.rect(i*B,top[i]-pile[i],B+.5,pile[i]);g.fill();g.shadowBlur=0;requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+</script></body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="ru" data-ui="glass"><head><meta charset="utf-8"><title>My Custom PC</title><style>
+*{box-sizing:border-box;margin:0}html,body{height:100%;font:14px "Segoe UI",system-ui,sans-serif;color:#fff}
+html[data-ui=m3] body{background:color-mix(in srgb,var(--acc) 14%,#1d1b20)}html[data-ui=glass] body{background:rgba(20,20,44,.45)}
+body{padding:16px;overflow:auto;--acc:#7c5cff}h1{font-size:20px;margin-bottom:12px}
+button{font:inherit;color:inherit;background:#ffffff1f;border:0;border-radius:99px;padding:7px 13px;cursor:pointer}button.on{background:var(--acc)}
+.tabs,.seg{display:flex;flex-wrap:wrap;gap:6px}.tabs{margin-bottom:12px}.seg{margin:6px 0 12px}.pn{display:none}.pn.on{display:block}
+p{margin:8px 0 2px;opacity:.75;font-size:12px}.r{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
+input[type=range]{width:55%;accent-color:var(--acc)}.big{width:100%;padding:13px;background:var(--acc);border-radius:16px;margin:6px 0}small{opacity:.65;display:block;margin:8px 0}
+</style></head><body><h1>🖥️ My Custom PC</h1><div id="app"></div><script>
+let S;const $$=s=>[...document.querySelectorAll(s)],$=s=>document.querySelector(s);
+const NY='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="36"><path d="M4 2v24l6-6 5 10 4-2-5-10h8z" fill="#e63946" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="22" cy="5" r="4" fill="#fff"/></svg>');
+const NEON='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="36"><path d="M4 2v24l6-6 5 10 4-2-5-10h8z" fill="#111" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/></svg>');
+const G={g1:['#1b1464','#7c3aed','#06b6d4'],g2:['#ff512f','#dd2476','#41295a'],g3:['#0f2027','#2c7744','#a8e063'],night:['#050a24','#14336b','#27598f']};
+const seg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+const rg=(k,a,b,l)=>`<label class="r">${l}<input type="range" data-k="${k}" min="${a}" max="${b}" value="${S[k]}"></label>`;
+const fu=p=>'file:///'+p.replace(/\\/g,'/');
+function build(){$('#app').innerHTML=`<div class="tabs">${[['t','Тема'],['s','Снег'],['c','Курсор'],['k','Часы'],['w','Обои'],['n','🎄 Новый год']].map(([i,l],j)=>`<button data-tab="${i}" class="${j?'':'on'}">${l}</button>`).join('')}</div>
+<div class="pn on" id="p-t"><p>Стиль приложения и Windows</p>${seg('ui',[['m3','Material You'],['glass','Liquid Glass']])}<label class="r">Акцентный цвет<input type="color" data-k="acc" value="${S.acc}"></label>
+<button class="big" data-act="theme">Применить к Windows (тёмная тема, акцент, прозрачность)</button><label class="r">Запускать вместе с Windows<input type="checkbox" data-k="startup" ${S.startup?'checked':''}></label><small>Material You: сплошные цвета, прозрачность выключена. Liquid Glass: прозрачность и акцент на заголовках. Часть программ подхватит цвета после перезапуска.</small></div>
+<div class="pn" id="p-s"><p>Где идёт снег</p>${seg('snow',[['off','Выключен'],['desk','Рабочий стол'],['all','Везде']])}${rg('dens',20,300,'Густота')}${rg('melt',1,40,'Скорость таяния')}<small>Снег ложится на верхние края настоящих окон и на панель задач и тает. «Рабочий стол» — снег идёт, когда вы на рабочем столе.</small></div>
+<div class="pn" id="p-c">${seg('cur',[['sys','Системный'],['ny','Новогодний'],['neon','Неон'],['custom','Свой']])}<button data-act="pickcur">📁 Загрузить PNG / GIF</button>${rg('cs',16,128,'Размер')}${rg('hue',0,360,'Оттенок')}${rg('br',40,200,'Яркость')}${rg('rot',0,360,'Поворот')}<label class="r">Отразить<input type="checkbox" data-k="flip" ${S.flip?'checked':''}></label><button data-act="curreset">Вернуть курсор Windows</button><small>PNG становится настоящим курсором Windows (стрелка, рука, текст). GIF рисуется анимированным курсором поверх экрана.</small></div>
+<div class="pn" id="p-k">${seg('clock',[['digital','Цифровые'],['analog','Стрелочные'],['min','Минимал'],['off','Скрыть']])}<small>Часы живут на рабочем столе под значками.</small></div>
+<div class="pn" id="p-w">${seg('wp',[['g1','Фиолет'],['g2','Закат'],['g3','Лес'],['night','Ночь'],['aurora','Аврора ✨'],['stars','Звёзды ✨']])}<button data-act="pickwp">📁 Своя картинка / GIF / видео</button><small>Обычные обои ставятся как обои Windows. ✨ Анимированные работают как «живые» обои.</small></div>
+<div class="pn" id="p-n"><button class="big" data-act="ny"></button><p>Украшения на окнах</p>${seg('decor',[['none','Нет'],['pretzel','🥨 Крендельки'],['tree','🎄 Ёлки'],['flake','❄️ Снежинки']])}<small>Включает снег везде, гирлянды на окнах, новогодний курсор и ночные обои.</small></div>`;sel()}
+function sel(){document.documentElement.dataset.ui=S.ui;document.body.style.setProperty('--acc',S.acc);$$('[data-v]').forEach(b=>b.classList.toggle('on',S[b.dataset.k]==b.dataset.v));const a=$('[data-act=ny]');if(a)a.textContent=(S.ny?'Выключить':'Включить')+' новогодний режим';$$('[data-k=acc]').forEach(i=>i.value=S.acc)}
+async function upd(p){Object.assign(S,p);await api.set(p);sel()}
+let tm;const later=f=>{clearTimeout(tm);tm=setTimeout(f,300)};
+const img=async s=>{const i=new Image();i.src=s;await i.decode().catch(()=>{});return i};
+async function rc(){if(S.cur=='sys')return api.inv('cur-reset');if(S.cur=='gif')return api.inv('cur-hide');if(S.cur=='custom'&&!S.curFile)return;
+const im=await img(S.cur=='ny'?NY:S.cur=='neon'?NEON:fu(S.curFile)),sz=Math.min(128,S.cs),c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');
+x.filter=`hue-rotate(${S.hue}deg) brightness(${S.br}%)`;x.translate(sz/2,sz/2);x.rotate(S.rot*Math.PI/180);x.scale(S.flip?-1:1,1);const k=Math.min(sz/im.width,sz/im.height);x.drawImage(im,-im.width*k/2,-im.height*k/2,im.width*k,im.height*k);
+const mid=S.rot||S.flip,hot=mid?[sz>>1,sz>>1]:S.cur=='custom'?[0,0]:[Math.round(sz/8),Math.round(sz/16)];api.inv('cur-png',c.toDataURL('image/png'),sz,sz,...hot)}
+async function rw(){const c=document.createElement('canvas');c.width=1920;c.height=1080;const x=c.getContext('2d');
+if(G[S.wp]){const g=x.createLinearGradient(0,0,1920,1080);G[S.wp].forEach((s,i)=>g.addColorStop(i/2,s));x.fillStyle=g;x.fillRect(0,0,1920,1080)}
+else if(S.wp=='img'&&S.wpFile){const im=await img(fu(S.wpFile)),k=Math.max(1920/im.width,1080/im.height);x.drawImage(im,(1920-im.width*k)/2,(1080-im.height*k)/2,im.width*k,im.height*k)}else return;
+api.inv('wp-png',c.toDataURL('image/png'))}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k||t.tagName=='BUTTON')return;upd({[k]:t.type=='range'?+t.value:t.type=='checkbox'?+t.checked:t.value});if(['cs','hue','br','rot','flip'].includes(k))later(rc)});
+document.addEventListener('click',async e=>{const v=e.target.closest('[data-v]');
+if(v){const k=v.dataset.k;if(k=='cur'&&v.dataset.v=='custom'&&!S.curFile)return $('[data-act=pickcur]').click();await upd({[k]:v.dataset.v});if(k=='cur')rc();if(k=='wp')rw()}
+const t=e.target.closest('[data-tab]');if(t){$$('[data-tab]').forEach(b=>b.classList.toggle('on',b==t));$$('.pn').forEach(p=>p.classList.toggle('on',p.id=='p-'+t.dataset.tab))}
+const a=e.target.closest('[data-act]');if(!a)return;const z=a.dataset.act;
+if(z=='ny'){await upd(S.ny?{ny:0,snow:'off',cur:'sys',wp:'g1',acc:'#7c5cff',decor:'none'}:{ny:1,snow:'all',cur:'ny',wp:'night',acc:'#e63946',decor:'pretzel'});rc();rw()}
+if(z=='theme')api.inv('theme',{ui:S.ui,acc:S.acc});
+if(z=='curreset'){await upd({cur:'sys'});rc()}
+if(z=='pickcur'){const f=await api.pick('cur');if(f){await upd({curFile:f,cur:/\.gif$/i.test(f)?'gif':'custom'});rc()}}
+if(z=='pickwp'){const f=await api.pick('wp');if(f){await upd({wpFile:f,wp:/\.(gif|mp4|webm)$/i.test(f)?'media':'img'});rw()}}});
+api.on('note',m=>alert(m));(async()=>{S=await api.get();build()})();
+</script></body></html>
