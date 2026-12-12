@@ -1,32 +1,64 @@
-<!DOCTYPE html><html lang="ru" data-ui="glass"><head><meta charset="utf-8"><title>My Custom PC</title><style>
-*{box-sizing:border-box;margin:0}html,body{height:100%;font:14px "Segoe UI",system-ui,sans-serif;color:#fff}
-html[data-ui=m3] body{background:color-mix(in srgb,var(--acc) 14%,#1d1b20)}html[data-ui=glass] body{background:rgba(20,20,44,.45)}
-body{padding:16px;overflow:auto;--acc:#7c5cff}h1{font-size:20px;margin-bottom:12px}
-button{font:inherit;color:inherit;background:#ffffff1f;border:0;border-radius:99px;padding:7px 13px;cursor:pointer}button.on{background:var(--acc)}
-.tabs,.seg{display:flex;flex-wrap:wrap;gap:6px}.tabs{margin-bottom:12px}.seg{margin:6px 0 12px}.pn{display:none}.pn.on{display:block}
-p{margin:8px 0 2px;opacity:.75;font-size:12px}.r{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:8px 0}
-input[type=range]{width:55%;accent-color:var(--acc)}.big{width:100%;padding:13px;background:var(--acc);border-radius:16px;margin:6px 0}small{opacity:.65;display:block;margin:8px 0}
-</style></head><body><h1>🖥️ My Custom PC</h1><div id="app"></div><script>
+<!DOCTYPE html><html lang="ru" data-ui="m3"><head><meta charset="utf-8"><title>My Custom PC</title><style>
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;font:14px/1.4 "Google Sans Text","Roboto","Segoe UI Variable","Segoe UI",system-ui,sans-serif;color:var(--on)}
+body{--acc:#7c5cff;color-scheme:dark;
+--p:color-mix(in srgb,var(--acc) 52%,#fff);--onp:color-mix(in srgb,var(--acc) 22%,#000);--pc:color-mix(in srgb,var(--acc) 34%,#1c1b1f);--onpc:color-mix(in srgb,var(--acc) 18%,#fff);
+--bg:color-mix(in srgb,var(--acc) 5%,#141218);--sc:color-mix(in srgb,var(--acc) 11%,#1d1b20);--sch:color-mix(in srgb,var(--acc) 17%,#2b2930);--on:#e6e0e9;--sv:#cac4d0;--ol:#938f99;
+background:var(--bg);overflow:auto;padding:0 16px 24px}
+html[data-ui=glass] body{--bg:rgba(20,18,36,.5);--sc:rgba(255,255,255,.09);--sch:rgba(255,255,255,.16)}
+html[data-ui=glass] .card{backdrop-filter:blur(24px);border:1px solid #ffffff2a}
+header{padding:28px 8px 14px}header h1{font-size:32px;font-weight:400;letter-spacing:-.2px}header span{color:var(--sv);font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;position:sticky;top:0;background:var(--bg);z-index:5;scrollbar-width:none}
+.chip,.tab{font:inherit;color:var(--sv);background:none;border:1px solid var(--ol);border-radius:8px;height:34px;padding:0 14px;cursor:pointer;white-space:nowrap;transition:.18s}
+.tab{border-radius:99px;height:38px}
+.chip:hover,.tab:hover{background:color-mix(in srgb,var(--on) 8%,transparent)}
+.chip.on,.tab.on{background:var(--pc);color:var(--onpc);border-color:transparent}
+.chip.on::before{content:"✓ "}
+.pn{display:none;animation:in .3s cubic-bezier(.2,0,0,1)}.pn.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--sc);border-radius:28px;padding:20px;margin-bottom:12px}
+.card h2{font-size:16px;font-weight:500;margin-bottom:12px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px}
+.row>span{flex:1}.row label{flex:1}
+input[type=range]{-webkit-appearance:none;appearance:none;width:55%;height:16px;border-radius:8px;outline:0;background:linear-gradient(to right,var(--p) var(--v,50%),var(--pc) var(--v,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:5px;height:34px;border-radius:3px;background:var(--p);box-shadow:0 0 0 4px var(--sc)}
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:52px;height:32px;border-radius:16px;border:2px solid var(--ol);background:var(--sch);position:relative;cursor:pointer;transition:.2s}
+input[type=checkbox]::after{content:"";position:absolute;left:6px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--ol);transition:.2s cubic-bezier(.3,0,0,1)}
+input[type=checkbox]:checked{background:var(--p);border-color:var(--p)}input[type=checkbox]:checked::after{left:25px;top:4px;width:24px;height:24px;background:var(--onp)}
+.btn{font:inherit;font-weight:500;color:var(--onpc);background:var(--pc);border:0;border-radius:20px;height:48px;padding:0 22px;width:100%;cursor:pointer;margin:6px 0;transition:.18s}
+.btn:hover{box-shadow:0 2px 10px #0006;filter:brightness(1.12)}.btn:active{transform:scale(.98)}
+.btn.f{background:var(--p);color:var(--onp);height:56px;font-size:15px;border-radius:28px}
+.sw{width:36px;height:36px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}.sw.on{border-color:var(--on);box-shadow:0 0 0 3px var(--bg) inset}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.pv{background:var(--sch);border-radius:16px;padding:8px 4px 6px;text-align:center;font-size:12px;color:var(--sv)}.pv .im{position:relative;width:64px;height:64px;margin:0 auto 4px}.pv img{width:64px;height:64px;image-rendering:pixelated;display:block}.pv i{position:absolute;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:#ff3b5c;box-shadow:0 0 0 2px #fff;display:none}.hs .pv i{display:block}
+small{display:block;color:var(--sv);font-size:12.5px;margin-top:8px}
+</style></head><body><header style="display:flex;align-items:center;gap:14px"><img src="assets/logo/logo-icon.png" width="56" height="56" alt=""><div><h1>My Custom PC</h1><span>Customize. Personalize. Enjoy.</span></div></header><script src="assets/cursors/meta.js"></script><div id="app"></div><script>
 let S;const $$=s=>[...document.querySelectorAll(s)],$=s=>document.querySelector(s);
 const NY='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="36"><path d="M4 2v24l6-6 5 10 4-2-5-10h8z" fill="#e63946" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><circle cx="22" cy="5" r="4" fill="#fff"/></svg>');
 const NEON='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="36"><path d="M4 2v24l6-6 5 10 4-2-5-10h8z" fill="#111" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/></svg>');
 const G={g1:['#1b1464','#7c3aed','#06b6d4'],g2:['#ff512f','#dd2476','#41295a'],g3:['#0f2027','#2c7744','#a8e063'],night:['#050a24','#14336b','#27598f']};
-const seg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
-const rg=(k,a,b,l)=>`<label class="r">${l}<input type="range" data-k="${k}" min="${a}" max="${b}" value="${S[k]}"></label>`;
+const seg=(k,o)=>`<div class="seg">${o.map(([v,l])=>`<button class="chip" data-k="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+const rg=(k,a,b,l)=>`<div class="row"><span>${l}</span><input type="range" data-k="${k}" min="${a}" max="${b}" value="${S[k]}"></div>`;
+const sw=(k,l)=>`<div class="row"><span>${l}</span><input type="checkbox" data-k="${k}" ${S[k]?'checked':''}></div>`;
 const fu=p=>'file:///'+p.replace(/\\/g,'/');
-function build(){$('#app').innerHTML=`<div class="tabs">${[['t','Тема'],['s','Снег'],['c','Курсор'],['k','Часы'],['w','Обои'],['n','🎄 Новый год']].map(([i,l],j)=>`<button data-tab="${i}" class="${j?'':'on'}">${l}</button>`).join('')}</div>
-<div class="pn on" id="p-t"><p>Стиль приложения и Windows</p>${seg('ui',[['m3','Material You'],['glass','Liquid Glass']])}<label class="r">Акцентный цвет<input type="color" data-k="acc" value="${S.acc}"></label>
-<button class="big" data-act="theme">Применить к Windows (тёмная тема, акцент, прозрачность)</button><label class="r">Запускать вместе с Windows<input type="checkbox" data-k="startup" ${S.startup?'checked':''}></label><small>Material You: сплошные цвета, прозрачность выключена. Liquid Glass: прозрачность и акцент на заголовках. Часть программ подхватит цвета после перезапуска.</small></div>
-<div class="pn" id="p-s"><p>Где идёт снег</p>${seg('snow',[['off','Выключен'],['desk','Рабочий стол'],['all','Везде']])}${rg('dens',20,300,'Густота')}${rg('melt',1,40,'Скорость таяния')}<small>Снег ложится на верхние края настоящих окон и на панель задач и тает. «Рабочий стол» — снег идёт, когда вы на рабочем столе.</small></div>
-<div class="pn" id="p-c">${seg('cur',[['sys','Системный'],['ny','Новогодний'],['neon','Неон'],['custom','Свой']])}<button data-act="pickcur">📁 Загрузить PNG / GIF</button>${rg('cs',16,128,'Размер')}${rg('hue',0,360,'Оттенок')}${rg('br',40,200,'Яркость')}${rg('rot',0,360,'Поворот')}<label class="r">Отразить<input type="checkbox" data-k="flip" ${S.flip?'checked':''}></label><button data-act="curreset">Вернуть курсор Windows</button><small>PNG становится настоящим курсором Windows (стрелка, рука, текст). GIF рисуется анимированным курсором поверх экрана.</small></div>
-<div class="pn" id="p-k">${seg('clock',[['digital','Цифровые'],['analog','Стрелочные'],['min','Минимал'],['off','Скрыть']])}<small>Часы живут на рабочем столе под значками.</small></div>
-<div class="pn" id="p-w">${seg('wp',[['g1','Фиолет'],['g2','Закат'],['g3','Лес'],['night','Ночь'],['aurora','Аврора ✨'],['stars','Звёзды ✨']])}<button data-act="pickwp">📁 Своя картинка / GIF / видео</button><small>Обычные обои ставятся как обои Windows. ✨ Анимированные работают как «живые» обои.</small></div>
-<div class="pn" id="p-n"><button class="big" data-act="ny"></button><p>Украшения на окнах</p>${seg('decor',[['none','Нет'],['pretzel','🥨 Крендельки'],['tree','🎄 Ёлки'],['flake','❄️ Снежинки']])}<small>Включает снег везде, гирлянды на окнах, новогодний курсор и ночные обои.</small></div>`;sel()}
-function sel(){document.documentElement.dataset.ui=S.ui;document.body.style.setProperty('--acc',S.acc);$$('[data-v]').forEach(b=>b.classList.toggle('on',S[b.dataset.k]==b.dataset.v));const a=$('[data-act=ny]');if(a)a.textContent=(S.ny?'Выключить':'Включить')+' новогодний режим';$$('[data-k=acc]').forEach(i=>i.value=S.acc)}
+const PV=[["arrow", "Обычный"], ["arrow-snow", "Справка"], ["arrow-santa", "Санта"], ["arrow-candy", "Леденец"], ["link", "Ссылка"], ["busy", "Занят ·аним."], ["working", "Фон ·аним."], ["precision", "Точность"], ["text", "Текст"], ["resize-ns", "Размер ↕"], ["resize-we", "Размер ↔"], ["resize-nwse", "Размер ⤡"], ["resize-nesw", "Размер ⤢"], ["cat", "Котик"], ["tree", "Ёлка"], ["gift", "Подарок"], ["snowflake", "Снежинка"], ["paw", "Лапка"]];
+const pv=()=>`<div class="pg">${PV.map(([n,l])=>{const m=CMETA[n],h=m['128'],c=m['32'];return `<div class="pv" style="cursor:url(assets/cursors/png/${n}-32.png ${c[0]} ${c[1]}),auto"><div class="im"><img src="assets/cursors/png/${n}-128.png" alt=""><i style="left:${h[0]/128*100}%;top:${h[1]/128*100}%"></i></div>${l}</div>`}).join('')}</div>`;
+const SW=['#6750a4','#7c5cff','#0b57d0','#146c2e','#e8710a','#b3261e','#e63946','#00897b'];
+function build(){$('#app').innerHTML=`<div class="tabs">${[['t','Тема'],['s','Снег'],['c','Курсор'],['k','Часы'],['w','Обои'],['n','🎄 Новый год']].map(([i,l],j)=>`<button data-tab="${i}" class="tab ${j?'':'on'}">${l}</button>`).join('')}</div>
+<div class="pn on" id="p-t"><div class="card"><h2>Стиль</h2>${seg('ui',[['m3','Material You'],['glass','Liquid Glass']])}<small>Material You: сплошные тональные цвета. Liquid Glass: стекло и прозрачность.</small></div>
+<div class="card"><h2>Акцентный цвет</h2><div class="seg">${SW.map(c=>`<button class="sw" data-k="acc" data-v="${c}" style="background:${c}"></button>`).join('')}</div><div class="row"><span>Свой цвет</span><input type="color" data-k="acc" value="${S.acc}" style="width:48px;height:36px;border:0;background:none"></div></div>
+<div class="card"><h2>Windows</h2><button class="btn f" data-act="theme">Применить к Windows</button><small>Тёмная тема, акцентный цвет и прозрачность. Часть программ подхватит цвета после перезапуска.</small>${sw('startup','Запускать вместе с Windows')}</div></div>
+<div class="pn" id="p-s"><div class="card"><h2>Где идёт снег</h2>${seg('snow',[['off','Выключен'],['desk','Рабочий стол'],['all','Везде']])}${rg('dens',20,300,'Густота')}${rg('melt',1,40,'Скорость таяния')}<small>Снег ложится на верхние края окон и на панель задач и тает.</small></div></div>
+<div class="pn" id="p-c"><div class="card"><h2>Зимний набор</h2>${seg('pack',[['arrow','Обычная стрелка'],['arrow-santa','Санта'],['arrow-candy','Леденец']])}<button class="btn f" data-act="pack">Применить набор к Windows</button>${sw('hs','Показать точку клика (hotspot)')}<small>Наведите мышь на значок, и курсор станет таким же. Красная точка показывает, куда именно нажимает курсор. Набор меняет стрелку, ссылку, текст, размеры, прицел, «занят» и «загрузку».</small><div id="pvg">${pv()}</div></div><div class="card"><h2>Свой курсор</h2>${seg('cur',[['sys','Системный'],['ny','Новогодний'],['neon','Неон'],['custom','Свой'],['pack','Зимний набор']])}<button class="btn" data-act="pickcur">📁 Загрузить PNG или GIF</button></div>
+<div class="card"><h2>Редактор</h2>${rg('cs',16,128,'Размер')}${rg('hue',0,360,'Оттенок')}${rg('br',40,200,'Яркость')}${rg('rot',0,360,'Поворот')}${sw('flip','Отразить')}<button class="btn" data-act="curreset">Вернуть курсор Windows</button><small>PNG становится системным курсором. GIF рисуется анимированным курсором поверх экрана.</small></div></div>
+<div class="pn" id="p-k"><div class="card"><h2>Циферблат</h2>${seg('clock',[['digital','Цифровые'],['analog','Стрелочные'],['min','Минимал'],['off','Скрыть']])}<small>Часы живут на рабочем столе под значками.</small></div></div>
+<div class="pn" id="p-w"><div class="card"><h2>Обои</h2>${seg('wp',[['g1','Фиолет'],['g2','Закат'],['g3','Лес'],['night','Ночь'],['aurora','Аврора ✨'],['stars','Звёзды ✨']])}<button class="btn" data-act="pickwp">📁 Картинка, GIF или видео</button><small>✨ Анимированные обои работают как живые обои.</small></div></div>
+<div class="pn" id="p-n"><div class="card"><h2>Новогодний режим</h2><button class="btn f" data-act="ny"></button><small>Снег везде, гирлянды на окнах, новогодний курсор и ночные обои.</small></div><div class="card"><h2>Украшения на окнах</h2>${seg('decor',[['none','Нет'],['pretzel','🥨 Крендельки'],['tree','🎄 Ёлки'],['flake','❄️ Снежинки']])}</div></div>`;sel()}
+function sel(){document.body.classList.toggle('hs',!!S.hs);document.documentElement.dataset.ui=S.ui;document.body.style.setProperty('--acc',S.acc);$$('[data-v]').forEach(b=>b.classList.toggle('on',S[b.dataset.k]==b.dataset.v));const a=$('[data-act=ny]');if(a)a.textContent=(S.ny?'Выключить':'Включить')+' новогодний режим';$$('input[type=color]').forEach(i=>i.value=S.acc);$$('input[type=range]').forEach(r=>r.style.setProperty('--v',(r.value-r.min)/(r.max-r.min)*100+'%'))}
 async function upd(p){Object.assign(S,p);await api.set(p);sel()}
 let tm;const later=f=>{clearTimeout(tm);tm=setTimeout(f,300)};
 const img=async s=>{const i=new Image();i.src=s;await i.decode().catch(()=>{});return i};
-async function rc(){if(S.cur=='sys')return api.inv('cur-reset');if(S.cur=='gif')return api.inv('cur-hide');if(S.cur=='custom'&&!S.curFile)return;
+async function rc(){if(S.cur=='pack')return;if(S.cur=='sys')return api.inv('cur-reset');if(S.cur=='gif')return api.inv('cur-hide');if(S.cur=='custom'&&!S.curFile)return;
 const im=await img(S.cur=='ny'?NY:S.cur=='neon'?NEON:fu(S.curFile)),sz=Math.min(128,S.cs),c=document.createElement('canvas');c.width=c.height=sz;const x=c.getContext('2d');
 x.filter=`hue-rotate(${S.hue}deg) brightness(${S.br}%)`;x.translate(sz/2,sz/2);x.rotate(S.rot*Math.PI/180);x.scale(S.flip?-1:1,1);const k=Math.min(sz/im.width,sz/im.height);x.drawImage(im,-im.width*k/2,-im.height*k/2,im.width*k,im.height*k);
 const mid=S.rot||S.flip,hot=mid?[sz>>1,sz>>1]:S.cur=='custom'?[0,0]:[Math.round(sz/8),Math.round(sz/16)];api.inv('cur-png',c.toDataURL('image/png'),sz,sz,...hot)}
@@ -36,13 +68,13 @@ else if(S.wp=='img'&&S.wpFile){const im=await img(fu(S.wpFile)),k=Math.max(1920/
 api.inv('wp-png',c.toDataURL('image/png'))}
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset.k;if(!k||t.tagName=='BUTTON')return;upd({[k]:t.type=='range'?+t.value:t.type=='checkbox'?+t.checked:t.value});if(['cs','hue','br','rot','flip'].includes(k))later(rc)});
 document.addEventListener('click',async e=>{const v=e.target.closest('[data-v]');
-if(v){const k=v.dataset.k;if(k=='cur'&&v.dataset.v=='custom'&&!S.curFile)return $('[data-act=pickcur]').click();await upd({[k]:v.dataset.v});if(k=='cur')rc();if(k=='wp')rw()}
+if(v){const k=v.dataset.k;if(k=='cur'&&v.dataset.v=='custom'&&!S.curFile)return $('[data-act=pickcur]').click();if(k=='cur'&&v.dataset.v=='pack'){await upd({cur:'pack'});return api.inv('pack-apply',S.pack)}if(k=='pack'){await upd({pack:v.dataset.v});return api.inv('pack-apply',S.pack)}await upd({[k]:v.dataset.v});if(k=='cur')rc();if(k=='wp')rw()}
 const t=e.target.closest('[data-tab]');if(t){$$('[data-tab]').forEach(b=>b.classList.toggle('on',b==t));$$('.pn').forEach(p=>p.classList.toggle('on',p.id=='p-'+t.dataset.tab))}
 const a=e.target.closest('[data-act]');if(!a)return;const z=a.dataset.act;
 if(z=='ny'){await upd(S.ny?{ny:0,snow:'off',cur:'sys',wp:'g1',acc:'#7c5cff',decor:'none'}:{ny:1,snow:'all',cur:'ny',wp:'night',acc:'#e63946',decor:'pretzel'});rc();rw()}
-if(z=='theme')api.inv('theme',{ui:S.ui,acc:S.acc});
+if(z=='pack'){await upd({cur:'pack'});api.inv('pack-apply',S.pack)}if(z=='theme')api.inv('theme',{ui:S.ui,acc:S.acc});
 if(z=='curreset'){await upd({cur:'sys'});rc()}
 if(z=='pickcur'){const f=await api.pick('cur');if(f){await upd({curFile:f,cur:/\.gif$/i.test(f)?'gif':'custom'});rc()}}
 if(z=='pickwp'){const f=await api.pick('wp');if(f){await upd({wpFile:f,wp:/\.(gif|mp4|webm)$/i.test(f)?'media':'img'});rw()}}});
-api.on('note',m=>alert(m));(async()=>{S=await api.get();build()})();
+api.on('note',m=>alert(m));(async()=>{S=await api.get();if(S.ui!='glass')S.ui='m3';build()})();
 </script></body></html>
